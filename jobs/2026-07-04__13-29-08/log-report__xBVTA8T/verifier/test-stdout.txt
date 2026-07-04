@@ -1,0 +1,71 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py FFF                                             [100%]
+
+=================================== FAILURES ===================================
+______________________ test_instruction_1_total_requests _______________________
+
+    def test_instruction_1_total_requests():
+        """1. The report must contain a 'total_requests' key with the exact integer count."""
+>       data = load_report()
+               ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+        """Helper function to load the parsed JSON report."""
+>       assert REPORT_PATH.exists(), "report.json was not created at /app/report.json"
+E       AssertionError: report.json was not created at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:8: AssertionError
+________________________ test_instruction_2_unique_ips _________________________
+
+    def test_instruction_2_unique_ips():
+        """2. The report must contain a 'unique_ips' key with the exact integer count of unique IPs."""
+>       data = load_report()
+               ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+        """Helper function to load the parsed JSON report."""
+>       assert REPORT_PATH.exists(), "report.json was not created at /app/report.json"
+E       AssertionError: report.json was not created at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:8: AssertionError
+_________________________ test_instruction_3_top_path __________________________
+
+    def test_instruction_3_top_path():
+        """3. The report must contain a 'top_path' key with the most frequently requested path string."""
+>       data = load_report()
+               ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+        """Helper function to load the parsed JSON report."""
+>       assert REPORT_PATH.exists(), "report.json was not created at /app/report.json"
+E       AssertionError: report.json was not created at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:8: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_instruction_1_total_requests - Assertio...
+FAILED ../tests/test_outputs.py::test_instruction_2_unique_ips - AssertionErr...
+FAILED ../tests/test_outputs.py::test_instruction_3_top_path - AssertionError...
+============================== 3 failed in 0.04s ===============================
